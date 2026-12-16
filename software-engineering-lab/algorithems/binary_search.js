@@ -6,10 +6,9 @@ function binary_search(nums, target) {
     let mid = Math.floor((low + high) / 2);
     let guss = nums[mid];
     if (guss === target) return mid;
-    if (guss > target) {
+    else if (guss > target) {
       high = mid - 1;
-    }
-    if (guss < target) {
+    } else {
       low = mid + 1;
     }
   }
@@ -17,6 +16,6 @@ function binary_search(nums, target) {
 }
 
 const nums = [1, 3, 5, 6, 8];
-const target = 2;
+const target = 8;
 
 console.log(binary_search(nums, target));

@@ -196,3 +196,35 @@ function removeElements(head, val) {
 // console.log(toArray(removeElements(build([]), 1))); // []
 // console.log(toArray(removeElements(build([7, 7, 7, 7]), 7))); // []
 // console.log(toArray(removeElements(build([6, 1, 2]), 6))); // [1,2]
+
+//////////////////////////////////////////////////[283. Move Zeroes]/////////////////////////////////////////////////////////////
+// ---- YOUR SOLUTION GOES HERE ----
+function moveZeroes(nums) {
+  let insertPos = 0;
+  for (let i = 0; i < nums.length; i++) {
+    if (nums[i] !== 0) {
+      nums[insertPos] = nums[i];
+      insertPos++;
+    }
+  }
+  for (let j = insertPos; j < nums.length; j++) {
+    nums[j] = 0;
+  }
+}
+
+// ---- TESTS ----
+let a = [0, 1, 0, 3, 12];
+moveZeroes(a);
+console.log(a); // [1,3,12,0,0]
+
+let b = [0];
+moveZeroes(b);
+console.log(b); // [0]
+
+let c = [1, 2, 3];
+moveZeroes(c);
+console.log(c); // [1,2,3]
+
+let d = [0, 0, 1];
+moveZeroes(d);
+console.log(d); // [1,0,0]
